@@ -47,13 +47,6 @@ body {
   flex-shrink: 0;
 }
 
-.login-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-}
-
 .nickname-input {
   padding: 6px 10px;
   border-radius: 6px;
@@ -62,14 +55,46 @@ body {
   width: 160px;
 }
 
+.login-screen {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.login-form-card .nickname-input {
+  width: 100%;
+}
+
+.login-form-card .btn-primary {
+  width: 100%;
+}
+
+.login-form-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  text-align: center;
+}
+
 .login-error {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: 13px;
   color: #c62828;
-  white-space: nowrap;
+  text-align: center;
 }
 
 .current-user {

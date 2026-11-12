@@ -13,6 +13,8 @@
   const answerCode = document.getElementById("answer-code");
   const answerCodeContent = document.getElementById("answer-code-content");
 
+  const loginScreen = document.getElementById("login-screen");
+  const appLayout = document.getElementById("app-layout");
   const loginForm = document.getElementById("login-form");
   const nicknameInput = document.getElementById("nickname-input");
   const passwordInput = document.getElementById("password-input");
@@ -190,7 +192,8 @@
   }
 
   function showLoggedInView(nickname) {
-    loginForm.classList.add("hidden");
+    loginScreen.classList.add("hidden");
+    appLayout.classList.remove("hidden");
     currentUser.classList.remove("hidden");
     currentUserName.textContent = nickname;
     currentScore.textContent = "0";
@@ -198,8 +201,9 @@
   }
 
   function showLoggedOutView() {
+    loginScreen.classList.remove("hidden");
+    appLayout.classList.add("hidden");
     currentUser.classList.add("hidden");
-    loginForm.classList.remove("hidden");
     currentUserName.textContent = "";
     currentScore.textContent = "0";
     nicknameInput.value = "";

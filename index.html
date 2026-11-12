@@ -15,13 +15,6 @@
   </div>
 
   <div class="header-login">
-    <form id="login-form" class="login-form">
-      <input type="text" id="nickname-input" class="nickname-input" placeholder="IDを入力" autocomplete="username">
-      <input type="password" id="password-input" class="nickname-input" placeholder="パスワード" autocomplete="current-password">
-      <button type="submit" class="btn btn-primary">ログイン</button>
-      <p id="login-error" class="login-error hidden"></p>
-    </form>
-
     <div id="current-user" class="current-user hidden">
       <span class="current-user-label">ログイン中:</span>
       <span id="current-user-name" class="current-user-name"></span>
@@ -47,7 +40,17 @@
   </div>
 </header>
 
-<div class="app-layout">
+<div id="login-screen" class="login-screen">
+  <form id="login-form" class="login-form-card">
+    <h2 class="login-form-title">ログイン</h2>
+    <input type="text" id="nickname-input" class="nickname-input" placeholder="IDを入力" autocomplete="username">
+    <input type="password" id="password-input" class="nickname-input" placeholder="パスワード" autocomplete="current-password">
+    <button type="submit" class="btn btn-primary">ログイン</button>
+    <p id="login-error" class="login-error hidden"></p>
+  </form>
+</div>
+
+<div class="app-layout hidden" id="app-layout">
 
   <aside class="sidebar" id="sidebar">
     <!-- 問題一覧はscript.jsが自動生成 -->
