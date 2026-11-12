@@ -152,7 +152,7 @@
 
       const nameEl = document.createElement("span");
       nameEl.className = "leaderboard-name";
-      nameEl.appendChild(document.createTextNode(entry.nickname));
+      nameEl.appendChild(document.createTextNode(entry.name ?? entry.nickname));
 
       const scoreEl = document.createElement("span");
       scoreEl.className = "leaderboard-score";
@@ -434,7 +434,7 @@
 
       const nameEl = document.createElement("span");
       nameEl.className = "leaderboard-name";
-      nameEl.appendChild(document.createTextNode(entry.nickname));
+      nameEl.appendChild(document.createTextNode(entry.name ?? entry.nickname));
 
       const scoreEl = document.createElement("span");
       scoreEl.className = "leaderboard-score";

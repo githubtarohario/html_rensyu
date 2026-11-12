@@ -8,6 +8,8 @@ const {
   getPasswordHash,
   setPasswordHash,
   setPasswordHashIfAbsent,
+  getName,
+  setName,
 } = require("../api/_lib/store");
 
 function createFakeClient() {
@@ -111,8 +113,8 @@ test("スコア降順、同点はニックネーム昇順で並ぶ", async () =>
   await recordCorrectAnswer(client, "Alice", "p-basic");
   const board = await getLeaderboard(client);
   assert.deepEqual(board, [
-    { nickname: "Alice", score: 2 },
-    { nickname: "Bob", score: 1 },
+    { nickname: "Alice", score: 2, name: "Alice" },
+    { nickname: "Bob", score: 1, name: "Bob" },
   ]);
 });
 
@@ -122,9 +124,17 @@ test("同点はニックネームのアルファベット順でタイブレー�
   await recordCorrectAnswer(client, "Alice", "h1-basic");
   const board = await getLeaderboard(client);
   assert.deepEqual(board, [
-    { nickname: "Alice", score: 1 },
-    { nickname: "Bob", score: 1 },
+    { nickname: "Alice", score: 1, name: "Alice" },
+    { nickname: "Bob", score: 1, name: "Bob" },
   ]);
+});
+
+test("表示名が登録されていればランキングにそれが使われる", async () => {
+  const client = createFakeClient();
+  await setName(client, "0001", "ダカル　スサン");
+  await recordCorrectAnswer(client, "0001", "h1-basic");
+  const board = await getLeaderboard(client);
+  assert.deepEqual(board, [{ nickname: "0001", score: 1, name: "ダカル　スサン" }]);
 });
 
 test("パスワードハッシュが未設定のユーザーはnullを返す", async () => {
@@ -152,4 +162,15 @@ test("setPasswordHashIfAbsentは既に設定済みのIDには何もせずfalse�
   assert.equal(didSetAgain, false);
   // 2回目の呼び出しでは値が書き換わっていないこと
   assert.equal(await getPasswordHash(client, "Taro"), "scrypt$abcd$1234");
+});
+
+test("表示名が未設定のユーザーはnullを返す", async () => {
+  const client = createFakeClient();
+  assert.equal(await getName(client, "0001"), null);
+});
+
+test("setNameで保存した値がgetNameで取得できる", async () => {
+  const client = createFakeClient();
+  await setName(client, "0001", "ダカル　スサン");
+  assert.equal(await getName(client, "0001"), "ダカル　スサン");
 });

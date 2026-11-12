@@ -12,6 +12,10 @@ function userPasswordKey(id) {
   return `user:${id}:passwordHash`;
 }
 
+function userNameKey(id) {
+  return `user:${id}:name`;
+}
+
 // 問題に正解したことを記録する。同じ問題への再正解は得点を増やさない（冪等）。
 async function recordCorrectAnswer(client, nickname, problemId) {
   const added = await client.sadd(userSolvedKey(nickname), problemId);
@@ -30,14 +34,20 @@ async function getUserInfo(client, nickname) {
 
 // ランキングをスコア降順、同点はニックネーム昇順（アルファベット順）で返す。
 // Redis側の順序に依存せず、JS側で明示的にソートする。
+// 表示名（name）が登録されていればそれを、なければニックネーム（ID）をnameとして返す。
 async function getLeaderboard(client) {
   const entries = await client.zrangeDesc(LEADERBOARD_KEY);
-  return entries
-    .map(({ member, score }) => ({ nickname: member, score }))
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.nickname < b.nickname ? -1 : a.nickname > b.nickname ? 1 : 0;
-    });
+  const withNames = await Promise.all(
+    entries.map(async ({ member, score }) => ({
+      nickname: member,
+      score,
+      name: (await getName(client, member)) ?? member,
+    }))
+  );
+  return withNames.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.nickname < b.nickname ? -1 : a.nickname > b.nickname ? 1 : 0;
+  });
 }
 
 // 指定IDに保存されているパスワードハッシュを取得する。未登録なら null を返す。
@@ -58,15 +68,28 @@ async function setPasswordHashIfAbsent(client, id, hash) {
   return result !== null;
 }
 
+// 指定IDの表示名を取得する。未登録なら null を返す。
+async function getName(client, id) {
+  return client.get(userNameKey(id));
+}
+
+// 指定IDの表示名を保存する。
+async function setName(client, id, name) {
+  await client.set(userNameKey(id), name);
+}
+
 module.exports = {
   LEADERBOARD_KEY,
   userSolvedKey,
   userMetaKey,
   userPasswordKey,
+  userNameKey,
   recordCorrectAnswer,
   getUserInfo,
   getLeaderboard,
   getPasswordHash,
   setPasswordHash,
   setPasswordHashIfAbsent,
+  getName,
+  setName,
 };
