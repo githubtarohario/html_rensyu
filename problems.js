@@ -82,9 +82,9 @@ const PROBLEMS = [
     category: "リンク（a）・画像（img）",
     title: "imgで画像を表示する",
     description:
-      '&lt;img src="画像のURL" alt="画像の説明"&gt; の形で画像を表示してください。インターネット上の画像URL（例: https://placehold.co/150）を使うか、altの説明文だけでもOKです。&lt;img&gt;には終了タグがありません。',
+      '&lt;img src="画像のURL" alt="画像の説明"&gt; の形で画像を表示してください。画像は daka.png を使います。&lt;img&gt;には終了タグがありません。',
     starter: "",
-    answer: '<img src="https://placehold.co/150" alt="サンプル画像">',
+    answer: '<img src="daka.png" alt="サンプル画像">',
   },
   {
     id: "a-img-combo",
@@ -94,7 +94,7 @@ const PROBLEMS = [
       "&lt;a&gt;タグの中に&lt;img&gt;タグを入れると、画像自体がリンクになります。試してみましょう。",
     starter: "",
     answer:
-      '<a href="https://www.google.com">\n  <img src="https://placehold.co/150" alt="サンプル画像">\n</a>',
+      '<a href="https://www.google.com">\n  <img src="daka.png" alt="サンプル画像">\n</a>',
   },
 
   // ===== テーブル table・tr・td =====
