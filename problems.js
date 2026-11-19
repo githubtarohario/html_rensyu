@@ -266,7 +266,7 @@ const PROBLEMS = [
       '&lt;form action="URL" method="get"&gt;の中に&lt;input&gt;と&lt;button&gt;を入れて、送信先（action）と送信方法（method）を指定したフォームを作ってください。',
     starter: "",
     answer:
-      '<form action="https://www.google.com/" target="blank" method="get">\n  <input type="text" name="username" placeholder="名前を入力">\n  <button type="submit">送信</button>\n</form>',
+      '<form action="https://www.google.com/" target="_blank" method="get">\n  <input type="text" name="username" placeholder="名前を入力">\n  <button type="submit">送信</button>\n</form>',
   },
 
   // ===== ラベルの紐付け for・id =====
