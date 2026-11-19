@@ -75,7 +75,7 @@ const PROBLEMS = [
     description:
       '&lt;a href="URL"&gt;リンクの文字&lt;/a&gt; の形で、好きなサイトへのリンクを作ってください。例: https://www.google.com',
     starter: "",
-    answer: '<a href="https://www.google.com">Googleへ</a>',
+    answer: '<a href="https://www.google.com" target="_blank">Googleへ</a>',
   },
   {
     id: "img-basic",
