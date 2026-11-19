@@ -32,6 +32,7 @@ const KNOWN_TAGS = [
   "p", "br", "a", "img", "table", "tr", "td",
   "ul", "ol", "li", "strong", "em", "div", "span",
   "input", "button", "label", "form",
+  "select", "option", "textarea",
 ];
 
 function highlightHtml(code) {

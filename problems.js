@@ -244,4 +244,88 @@ const PROBLEMS = [
     answer:
       '<form>\n  <label>お名前: <input type="text"></label>\n  <button>送信</button>\n</form>',
   },
+
+  // ===== 親要素・子要素 div・class =====
+  {
+    id: "div-class-basic",
+    category: "親要素・子要素（div・class）",
+    title: "classを使って親要素と子要素を作る",
+    description:
+      '&lt;div class="card"&gt;の中に&lt;h3&gt;と&lt;p&gt;を入れて、親要素（div）と子要素（h3・p）の関係を作ってください。class属性でタグに名前を付けられます。',
+    starter: "",
+    answer:
+      '<div class="card">\n  <h3>お知らせ</h3>\n  <p>新しい記事を公開しました。</p>\n</div>',
+  },
+
+  // ===== フォームの属性 action・method・target =====
+  {
+    id: "form-attributes",
+    category: "フォームの属性（action・method・target）",
+    title: "action・method・targetを指定する",
+    description:
+      '&lt;form action="URL" method="get"&gt;の中に&lt;input&gt;と&lt;button&gt;を入れて、送信先（action）と送信方法（method）を指定したフォームを作ってください。',
+    starter: "",
+    answer:
+      '<form action="https://www.google.com/" target="blank" method="get">\n  <input type="text" name="username" placeholder="名前を入力">\n  <button type="submit">送信</button>\n</form>',
+  },
+
+  // ===== ラベルの紐付け for・id =====
+  {
+    id: "label-for-id",
+    category: "ラベルの紐付け（for・id）",
+    title: "for属性とid属性でlabelとinputを結びつける",
+    description:
+      "&lt;label for=\"id名\"&gt;の中の文字と、同じid名を持つ&lt;input id=\"id名\"&gt;を結びつけてください。labelをクリックするとinputにフォーカスが移ります。",
+    starter: "",
+    answer:
+      '<label for="email">メールアドレス：</label>\n<input type="email" id="email" name="email">',
+  },
+
+  // ===== セレクトボックス select・option =====
+  {
+    id: "select-basic",
+    category: "セレクトボックス（select・option）",
+    title: "selectで選択肢を作る",
+    description:
+      "&lt;select&gt;の中に&lt;option&gt;を複数作って、プルダウンで選べる選択肢を作ってください。",
+    starter: "",
+    answer:
+      '<label for="prefecture">都道府県：</label>\n<select id="prefecture" name="prefecture">\n  <option value="">選択してください</option>\n  <option value="osaka">大阪府</option>\n  <option value="tokyo">東京都</option>\n</select>',
+  },
+
+  // ===== ラジオボタン input type="radio" =====
+  {
+    id: "radio-basic",
+    category: 'ラジオボタン（input type="radio"）',
+    title: "ラジオボタンで1つだけ選べるようにする",
+    description:
+      '&lt;input type="radio"&gt;を複数作り、同じname属性を付けて、1つだけ選べるようにしてください。checked属性を付けると最初から選択された状態になります。',
+    starter: "",
+    answer:
+      '<p>ご希望の連絡方法：</p>\n<label><input type="radio" name="contact" value="email" checked> メール</label>\n<label><input type="radio" name="contact" value="phone"> 電話</label>',
+  },
+
+  // ===== チェックボックス input type="checkbox" =====
+  {
+    id: "checkbox-basic",
+    category: 'チェックボックス（input type="checkbox"）',
+    title: "チェックボックスで複数選べるようにする",
+    description:
+      '&lt;input type="checkbox"&gt;を複数作って、複数選べるチェックボックスを作ってください。',
+    starter: "",
+    answer:
+      '<p>興味のある分野：</p>\n<label><input type="checkbox" name="interest" value="html"> HTML</label>\n<label><input type="checkbox" name="interest" value="css"> CSS</label>',
+  },
+
+  // ===== テキストエリア textarea =====
+  {
+    id: "textarea-basic",
+    category: "テキストエリア（textarea）",
+    title: "textareaで複数行の入力欄を作る",
+    description:
+      "&lt;textarea rows=\"行数\" cols=\"列数\"&gt;&lt;/textarea&gt; を使って、複数行入力できるテキストエリアを作ってください。",
+    starter: "",
+    answer:
+      '<label for="message">お問い合わせ内容：</label><br>\n<textarea id="message" name="message" rows="4" cols="40"></textarea>',
+  },
 ];
