@@ -41,6 +41,12 @@ function createRedisClient() {
     async set(key, value, options) {
       return redis.set(key, value, options);
     },
+    async del(key) {
+      return redis.del(key);
+    },
+    async zrem(key, member) {
+      return redis.zrem(key, member);
+    },
   };
 }
 

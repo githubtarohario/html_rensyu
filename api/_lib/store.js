@@ -78,6 +78,16 @@ async function setName(client, id, name) {
   await client.set(userNameKey(id), name);
 }
 
+// 指定IDに関するデータ（得点・メタ情報・パスワード・表示名）とランキング上の
+// エントリを全て削除する。管理画面からのユーザー削除で使う。
+async function deleteUser(client, id) {
+  await client.del(userSolvedKey(id));
+  await client.del(userMetaKey(id));
+  await client.del(userPasswordKey(id));
+  await client.del(userNameKey(id));
+  await client.zrem(LEADERBOARD_KEY, id);
+}
+
 module.exports = {
   LEADERBOARD_KEY,
   userSolvedKey,
@@ -92,4 +102,5 @@ module.exports = {
   setPasswordHashIfAbsent,
   getName,
   setName,
+  deleteUser,
 };

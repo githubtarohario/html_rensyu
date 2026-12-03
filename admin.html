@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理画面 - HTML練習サイト</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen login-screen-full">
+  <form id="admin-login-form" class="login-form-card">
+    <h2 class="login-form-title">管理画面ログイン</h2>
+    <input type="text" id="admin-id-input" class="nickname-input" placeholder="管理者ID" autocomplete="username">
+    <input type="password" id="admin-password-input" class="nickname-input" placeholder="パスワード" autocomplete="current-password">
+    <button type="submit" class="btn btn-primary">ログイン</button>
+    <p id="admin-error" class="login-error hidden"></p>
+  </form>
+</div>
+
+<div id="admin-page" class="admin-page hidden">
+  <div class="admin-page-header">
+    <h1>管理画面：得点一覧</h1>
+    <button type="button" id="admin-logout-btn" class="btn">ログアウト</button>
+  </div>
+  <ul id="admin-leaderboard-list" class="leaderboard-list admin-leaderboard-list"></ul>
+</div>
+
+<script src="adminScript.js"></script>
+</body>
+</html>

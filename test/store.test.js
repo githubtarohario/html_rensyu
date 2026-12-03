@@ -10,6 +10,7 @@ const {
   setPasswordHashIfAbsent,
   getName,
   setName,
+  deleteUser,
 } = require("../api/_lib/store");
 
 function createFakeClient() {
@@ -54,7 +55,19 @@ function createFakeClient() {
       strings.set(key, value);
       return "OK";
     },
+    async del(key) {
+      sets.delete(key);
+      strings.delete(key);
+      return 1;
+    },
+    async zrem(key, member) {
+      const m = sorted.get(key);
+      if (!m) return 0;
+      const existed = m.delete(member);
+      return existed ? 1 : 0;
+    },
     _sets: sets,
+    _sorted: sorted,
   };
 }
 
@@ -173,4 +186,30 @@ test("setNameで保存した値がgetNameで取得できる", async () => {
   const client = createFakeClient();
   await setName(client, "0001", "ダカル　スサン");
   assert.equal(await getName(client, "0001"), "ダカル　スサン");
+});
+
+test("deleteUserで得点・メタ情報・パスワード・表示名・ランキングの全てが削除される", async () => {
+  const client = createFakeClient();
+  await setName(client, "0001", "ダカル　スサン");
+  await setPasswordHash(client, "0001", "scrypt$abcd$1234");
+  await recordCorrectAnswer(client, "0001", "h1-basic");
+
+  await deleteUser(client, "0001");
+
+  assert.equal(await getName(client, "0001"), null);
+  assert.equal(await getPasswordHash(client, "0001"), null);
+  const info = await getUserInfo(client, "0001");
+  assert.deepEqual(info, { nickname: "0001", score: 0, solvedProblems: [] });
+  assert.deepEqual(await getLeaderboard(client), []);
+});
+
+test("deleteUserは他のユーザーのデータに影響しない", async () => {
+  const client = createFakeClient();
+  await recordCorrectAnswer(client, "0001", "h1-basic");
+  await recordCorrectAnswer(client, "0002", "h1-basic");
+
+  await deleteUser(client, "0001");
+
+  const board = await getLeaderboard(client);
+  assert.deepEqual(board, [{ nickname: "0002", score: 1, name: "0002" }]);
 });
