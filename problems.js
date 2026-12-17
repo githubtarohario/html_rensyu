@@ -328,4 +328,76 @@ const PROBLEMS = [
     answer:
       '<label for="message">お問い合わせ内容：</label><br>\n<textarea id="message" name="message" rows="4" cols="40"></textarea>',
   },
+
+  // ===== JavaScriptの基礎 =====
+  {
+    id: "js-variable-basic",
+    category: "JavaScriptの基礎",
+    title: "変数を使って文字を表示する",
+    description:
+      '&lt;script&gt;の中で変数に文字列を代入し、&lt;p id="output"&gt;の中身をJavaScriptで書き換えて、「こんにちは」と表示してください（document.getElementById("output").textContent を使います）。',
+    starter: '<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<p id="output"></p>\n<script>\n  let message = "こんにちは";\n  document.getElementById("output").textContent = message;\n</script>',
+  },
+  {
+    id: "js-if-basic",
+    category: "JavaScriptの基礎",
+    title: "if文で条件分岐する",
+    description:
+      '変数scoreに80を代入し、scoreが60以上なら&lt;p id="output"&gt;に「OK」、60未満なら「NG」と表示するif文を書いてください。',
+    starter: '<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<p id="output"></p>\n<script>\n  let score = 80;\n  if (score >= 60) {\n    document.getElementById("output").textContent = "OK";\n  } else {\n    document.getElementById("output").textContent = "NG";\n  }\n</script>',
+  },
+  {
+    id: "js-for-basic",
+    category: "JavaScriptの基礎",
+    title: "for文で繰り返し処理をする",
+    description:
+      'for文を使って1から5までの数字をつなげて、&lt;p id="output"&gt;に「12345」と表示してください。',
+    starter: '<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<p id="output"></p>\n<script>\n  let text = "";\n  for (let i = 1; i <= 5; i++) {\n    text += i;\n  }\n  document.getElementById("output").textContent = text;\n</script>',
+  },
+  {
+    id: "js-function-basic",
+    category: "JavaScriptの基礎",
+    title: "関数を作って呼び出す",
+    description:
+      "2つの数値を受け取って合計を返す関数addを作り、add(3, 4)の結果を&lt;p id=\"output\"&gt;に表示してください。",
+    starter: '<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<p id="output"></p>\n<script>\n  function add(a, b) {\n    return a + b;\n  }\n  document.getElementById("output").textContent = add(3, 4);\n</script>',
+  },
+  {
+    id: "js-array-basic",
+    category: "JavaScriptの基礎",
+    title: "配列とjoinで一覧を表示する",
+    description:
+      '配列に好きな果物の名前を3つ入れて、join(",")を使って&lt;p id="output"&gt;にカンマ区切りで表示してください（例:「りんご,バナナ,みかん」）。',
+    starter: '<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<p id="output"></p>\n<script>\n  const fruits = ["りんご", "バナナ", "みかん"];\n  document.getElementById("output").textContent = fruits.join(",");\n</script>',
+  },
+  {
+    id: "js-event-basic",
+    category: "JavaScriptの基礎",
+    title: "クリックイベントを使う",
+    description:
+      '&lt;button id="btn"&gt;をクリックしたら、&lt;p id="output"&gt;の文字が「クリックされました」に変わるようにしてください（addEventListenerを使います）。',
+    starter: '<button id="btn">クリック</button>\n<p id="output"></p>\n<script>\n  \n</script>',
+    answer:
+      '<button id="btn">クリック</button>\n<p id="output"></p>\n<script>\n  document.getElementById("btn").addEventListener("click", function () {\n    document.getElementById("output").textContent = "クリックされました";\n  });\n</script>',
+  },
+  {
+    id: "js-dom-create-basic",
+    category: "JavaScriptの基礎",
+    title: "新しい要素を作って追加する",
+    description:
+      'document.createElementで新しい&lt;li&gt;要素を作り、文字を「追加した項目」にして、&lt;ul id="list"&gt;に追加してください（appendChildを使います）。',
+    starter: '<ul id="list"></ul>\n<script>\n  \n</script>',
+    answer:
+      '<ul id="list"></ul>\n<script>\n  const li = document.createElement("li");\n  li.textContent = "追加した項目";\n  document.getElementById("list").appendChild(li);\n</script>',
+  },
 ];

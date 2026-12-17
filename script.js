@@ -233,17 +233,16 @@
     saveCode(currentProblem, codeInput.value);
 
     const nickname = getSavedNickname();
-    if (
-      nickname &&
-      typeof checkAnswer === "function" &&
-      checkAnswer(currentProblem.id, codeInput.value) === true
-    ) {
-      const result = await postScore(nickname, currentProblem.id);
-      if (result) {
-        currentScore.textContent = String(result.score);
-        markSolved(currentProblem.id);
-        refreshLeaderboard();
-      }
+    if (!nickname || typeof checkAnswer !== "function") return;
+
+    const isCorrect = await checkAnswer(currentProblem.id, codeInput.value);
+    if (isCorrect !== true) return;
+
+    const result = await postScore(nickname, currentProblem.id);
+    if (result) {
+      currentScore.textContent = String(result.score);
+      markSolved(currentProblem.id);
+      refreshLeaderboard();
     }
   }
 

@@ -118,10 +118,92 @@ const VALIDATORS = {
   },
 };
 
-function checkAnswer(problemId, code) {
-  if (!Object.prototype.hasOwnProperty.call(VALIDATORS, problemId)) {
-    return false;
+// JavaScriptの問題は<script>を実際に実行しないと結果を判定できないため、
+// 非表示のiframeにsrcdocとして読み込み、動いた後のDOMを調べる。
+function runInSandbox(code) {
+  return new Promise(function (resolve) {
+    const iframe = document.createElement("iframe");
+    iframe.style.display = "none";
+    iframe.srcdoc = code;
+    iframe.addEventListener(
+      "load",
+      function () {
+        resolve(iframe);
+      },
+      { once: true }
+    );
+    document.body.appendChild(iframe);
+  });
+}
+
+const JS_VALIDATORS = {
+  "js-variable-basic": function (doc) {
+    const el = doc.getElementById("output");
+    return el !== null && textOf(el) === "こんにちは";
+  },
+
+  "js-if-basic": function (doc) {
+    const el = doc.getElementById("output");
+    return el !== null && textOf(el) === "OK";
+  },
+
+  "js-for-basic": function (doc) {
+    const el = doc.getElementById("output");
+    return el !== null && textOf(el) === "12345";
+  },
+
+  "js-function-basic": function (doc) {
+    const el = doc.getElementById("output");
+    return el !== null && textOf(el) === "7";
+  },
+
+  "js-array-basic": function (doc) {
+    const el = doc.getElementById("output");
+    if (el === null) return false;
+    const parts = textOf(el)
+      .split(",")
+      .map(function (s) {
+        return s.trim();
+      });
+    return (
+      parts.length === 3 &&
+      parts.every(function (s) {
+        return s !== "";
+      })
+    );
+  },
+
+  "js-event-basic": function (doc) {
+    const btn = doc.getElementById("btn");
+    if (btn === null) return false;
+    btn.click();
+    const el = doc.getElementById("output");
+    return el !== null && textOf(el) === "クリックされました";
+  },
+
+  "js-dom-create-basic": function (doc) {
+    const list = doc.getElementById("list");
+    if (list === null) return false;
+    return Array.prototype.some.call(list.querySelectorAll("li"), function (li) {
+      return textOf(li) === "追加した項目";
+    });
+  },
+};
+
+async function checkAnswer(problemId, code) {
+  if (Object.prototype.hasOwnProperty.call(VALIDATORS, problemId)) {
+    const doc = new DOMParser().parseFromString(code, "text/html");
+    return VALIDATORS[problemId](doc) === true;
   }
-  const doc = new DOMParser().parseFromString(code, "text/html");
-  return VALIDATORS[problemId](doc) === true;
+
+  if (Object.prototype.hasOwnProperty.call(JS_VALIDATORS, problemId)) {
+    const iframe = await runInSandbox(code);
+    try {
+      return JS_VALIDATORS[problemId](iframe.contentDocument) === true;
+    } finally {
+      iframe.remove();
+    }
+  }
+
+  return false;
 }
